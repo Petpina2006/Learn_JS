@@ -1,89 +1,141 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Student Management System</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <style>
-        body { font-family: 'Inter', system-ui, sans-serif; background: #f1f5f9; }
-        .hero { background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; border-radius: 16px; }
-        .avatar { width: 36px; height: 36px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; color: #fff; background: linear-gradient(135deg, #2563eb, #7c3aed); }
-        .gender-badge { font-size: 0.75rem; }
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+        background: #f1f5f9;
+      }
+      .hero {
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        color: #fff;
+        border-radius: 16px;
+      }
+      .avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.85rem;
+        color: #fff;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+      }
+      .gender-badge {
+        font-size: 0.75rem;
+      }
     </style>
-</head>
+  </head>
 
-<body>
+  <body>
     <div class="container py-5">
-        <div class="hero p-4 p-md-5 mb-4 shadow-sm">
-            <h1 class="fw-bold mb-1">Student Management</h1>
-            <p class="mb-0 opacity-75">Add, update, and manage student records.</p>
+      <div class="hero p-4 p-md-5 mb-4 shadow-sm">
+        <h1 class="fw-bold mb-1">Student Management</h1>
+        <p class="mb-0 opacity-75">Add, update, and manage student records.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-white border-0 pt-4 px-4">
+              <h5 class="fw-semibold mb-0">Student Details</h5>
+            </div>
+            <div class="card-body px-4 pb-4">
+              <input type="hidden" id="editIndex" />
+              <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  class="form-control"
+                  placeholder="e.g. Sokha Chan"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="age" class="form-label">Age</label>
+                <input
+                  type="number"
+                  id="age"
+                  class="form-control"
+                  placeholder="e.g. 20"
+                  min="1"
+                />
+              </div>
+              <div class="mb-4">
+                <label for="gender" class="form-label">Gender</label>
+                <select id="gender" class="form-select">
+                  <option value="">Select gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                </select>
+              </div>
+              <div class="d-flex gap-2">
+                <button
+                  type="button"
+                  id="addBtn"
+                  class="btn btn-primary flex-grow-1"
+                  onclick="saveStudent()"
+                >
+                  Add Student
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  onclick="clearForm()"
+                >
+                  Clear
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="row g-4">
-            <div class="col-lg-4">
-                <div class="card shadow-sm border-0 rounded-4">
-                    <div class="card-header bg-white border-0 pt-4 px-4">
-                        <h5 class="fw-semibold mb-0">Student Details</h5>
-                    </div>
-                    <div class="card-body px-4 pb-4">
-                        <input type="hidden" id="editIndex">
-                        <div class="mb-3">
-                            <label for="name" class="form-label">Name</label>
-                            <input type="text" id="name" class="form-control" placeholder="e.g. Sokha Chan">
-                        </div>
-                        <div class="mb-3">
-                            <label for="age" class="form-label">Age</label>
-                            <input type="number" id="age" class="form-control" placeholder="e.g. 20" min="1">
-                        </div>
-                        <div class="mb-4">
-                            <label for="gender" class="form-label">Gender</label>
-                            <select id="gender" class="form-select">
-                                <option value="">Select gender</option>
-                                <option value="Male">Male</option>
-                                <option value="Female">Female</option>
-                            </select>
-                        </div>
-                        <div class="d-flex gap-2">
-                            <button type="button" id="addBtn" class="btn btn-primary flex-grow-1" onclick="saveStudent()">Add Student</button>
-                            <button type="button" class="btn btn-outline-secondary" onclick="clearForm()">Clear</button>
-                        </div>
-                    </div>
-                </div>
+        <div class="col-lg-8">
+          <div class="card shadow-sm border-0 rounded-4">
+            <div
+              class="card-header bg-white border-0 pt-4 px-4 d-flex justify-content-between align-items-center"
+            >
+              <h5 class="fw-semibold mb-0">Student List</h5>
+              <span class="badge text-bg-primary rounded-pill" id="countPill"
+                >0 students</span
+              >
             </div>
-
-            <div class="col-lg-8">
-                <div class="card shadow-sm border-0 rounded-4">
-                    <div class="card-header bg-white border-0 pt-4 px-4 d-flex justify-content-between align-items-center">
-                        <h5 class="fw-semibold mb-0">Student List</h5>
-                        <span class="badge text-bg-primary rounded-pill" id="countPill">0 students</span>
-                    </div>
-                    <div class="card-body p-0">
-                        <div class="table-responsive">
-                            <table class="table table-hover align-middle mb-0">
-                                <thead class="table-light">
-                                    <tr>
-                                        <th class="text-center">ID</th>
-                                        <th>Name</th>
-                                        <th class="text-center">Age</th>
-                                        <th class="text-center">Gender</th>
-                                        <th class="text-center">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="studentTable"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th class="text-center">ID</th>
+                      <th>Name</th>
+                      <th class="text-center">Age</th>
+                      <th class="text-center">Gender</th>
+                      <th class="text-center">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="studentTable"></tbody>
+                </table>
+              </div>
             </div>
+          </div>
         </div>
+      </div>
     </div>
 
     <script src="app.js"></script>
-</body>
-
+  </body>
 </html>
